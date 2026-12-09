@@ -13,6 +13,14 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
+loom {
+    mixin {
+        // generate the refmap so Mixin targets are translated to the names used by the real game
+        useLegacyMixinAp = true
+        defaultRefmapName = "pixy_mutant_player-refmap.json"
+    }
+}
+
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
