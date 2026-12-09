@@ -169,9 +169,9 @@ public final class MutantPose {
 
     private static void lean(ModelPart part, float x, float y, float hip, float sin, float cos) {
         float u = hip - y;
-        part.pivotX = x;
-        part.pivotY = hip - u * cos;
-        part.pivotZ = -u * sin;
+        part.originX = x;
+        part.originY = hip - u * cos;
+        part.originZ = -u * sin;
     }
 
     public static void apply(MutantView v, BipedEntityRenderState st, ModelPart head, ModelPart body,
@@ -233,9 +233,9 @@ public final class MutantPose {
         lean(ra, -armX, neckY + 2.2f * ay, hipY, sin, cos);
         lean(la, armX, neckY + 2.2f * ay, hipY, sin, cos);
         float legX = 2f * lx + 0.05f;
-        rl.pivotX = -legX; ll.pivotX = legX;
-        rl.pivotY = ll.pivotY = hipY;
-        rl.pivotZ = ll.pivotZ = 0.1f;
+        rl.originX = -legX; ll.originX = legX;
+        rl.originY = ll.originY = hipY;
+        rl.originZ = ll.originZ = 0.1f;
 
         // 5) rotations
         body.pitch = P[BX]; body.yaw = P[BY]; body.roll = P[BZ];
