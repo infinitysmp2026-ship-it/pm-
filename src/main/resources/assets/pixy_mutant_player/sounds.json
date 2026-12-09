@@ -1,0 +1,14 @@
+{
+  "transform_start":   { "sounds": [ { "name": "entity.warden.sonic_charge", "type": "event", "pitch": 0.6 } ] },
+  "transform_complete":{ "sounds": [ { "name": "entity.ravager.roar", "type": "event", "pitch": 0.5 } ] },
+  "idle_breath":       { "sounds": [ { "name": "entity.ravager.ambient", "type": "event", "pitch": 0.5, "volume": 0.6 } ] },
+  "heavy_step":        { "sounds": [ { "name": "entity.iron_golem.step", "type": "event", "pitch": 0.6 } ] },
+  "super_jump":        { "sounds": [ { "name": "entity.wind_charge.wind_burst", "type": "event", "pitch": 0.7 } ] },
+  "landing":           { "sounds": [ { "name": "entity.generic.big_fall", "type": "event", "pitch": 0.6 } ] },
+  "ground_smash":      { "sounds": [ { "name": "entity.generic.explode", "type": "event", "pitch": 0.6 } ] },
+  "shockwave_punch":   { "sounds": [ { "name": "entity.ravager.attack", "type": "event", "pitch": 0.6 } ] },
+  "grab":              { "sounds": [ { "name": "entity.iron_golem.attack", "type": "event", "pitch": 0.7 } ] },
+  "throw":             { "sounds": [ { "name": "entity.player.attack.sweep", "type": "event", "pitch": 0.5 } ] },
+  "roar":              { "sounds": [ { "name": "entity.ender_dragon.growl", "type": "event", "pitch": 0.6 } ] },
+  "reverse_transform": { "sounds": [ { "name": "entity.zombie_villager.converted", "type": "event", "pitch": 0.5 } ] }
+}

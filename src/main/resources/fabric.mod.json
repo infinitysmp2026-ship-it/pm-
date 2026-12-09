@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pixy_mutant_player",
+  "version": "${version}",
+  "name": "Pixy Mutant Player",
+  "description": "Transform into a giant mutant with your own skin, heavy animations and five powerful abilities.",
+  "authors": ["Pixy"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.pixy.mutant.PixyMutantPlayer"],
+    "client": ["com.pixy.mutant.client.PixyMutantPlayerClient"]
+  },
+  "mixins": ["pixy_mutant_player.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

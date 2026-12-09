@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.pixy.mutant.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "client.BipedEntityModelMixin",
+    "client.PlayerEntityRenderStateMixin",
+    "client.PlayerEntityRendererMixin",
+    "client.CameraMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
