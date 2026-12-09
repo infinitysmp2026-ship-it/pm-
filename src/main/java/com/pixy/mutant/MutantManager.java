@@ -354,8 +354,7 @@ public final class MutantManager {
 
     private static void launch(ServerPlayerEntity p, MutantData d, ServerWorld w) {
         Vec3d h = horizontal(p.getRotationVec(1f));
-        p.setVelocity(h.x * 0.35, cfg().jumpStrength, h.z * 0.35);
-        p.velocityModified = true;
+        Fx.setVel(p, new Vec3d(h.x * 0.35, cfg().jumpStrength, h.z * 0.35));
         p.fallDistance = 0;
         d.airborne = true;
         d.maxFall = 0;
@@ -504,8 +503,7 @@ public final class MutantManager {
         LivingEntity t = resolve(w, d.grabbed);
         if (t != null) {
             Vec3d v = p.getRotationVec(1f).multiply(cfg().throwStrength).add(0, 0.35, 0);
-            t.setVelocity(v);
-            t.velocityModified = true;
+            Fx.setVel(t, v);
             t.fallDistance = 0;
             t.damage(w, w.getDamageSources().playerAttack(p), cfg().punchDamage * 0.5f);
             Fx.sound(w, pos(t), ModSounds.THROW, 1.3f, 0.8f);
