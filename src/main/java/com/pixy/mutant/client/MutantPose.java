@@ -188,9 +188,10 @@ public final class MutantPose {
         rl.xScale = ll.xScale = lx; rl.yScale = ll.yScale = 1f; rl.zScale = ll.zScale = lz;
 
         // 2) base movement layer (on top of vanilla limb swing)
-        float amp = Math.min(1f, st.limbAmplitudeMultiplier);
+        // walking strength/phase are read from the vanilla leg swing (avoids version-specific render-state field names)
+        float amp = Math.min(1f, Math.max(Math.abs(rl.pitch), Math.abs(ll.pitch)) / 1.0f);
         float breathe = (float) Math.sin(st.age * 0.09f);
-        float step = (float) Math.sin(st.limbFrequency * 0.6662f);
+        float step = Math.max(-1f, Math.min(1f, rl.pitch / 1.4f));
         float[] P = BUF;
         P[BX] = 0.28f * f + 0.03f * f * breathe + f * amp * (v.sprinting ? 0.30f : 0.10f) + (v.sneaking ? 0.25f * f : 0f);
         P[BY] = body.yaw;
