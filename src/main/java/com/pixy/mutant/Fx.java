@@ -115,8 +115,13 @@ final class Fx {
         if (len < 1e-3) { dx = 1; dz = 0; len = 1; }
         double res = 1.0 - Math.min(1.0, e.getAttributeValue(EntityAttributes.KNOCKBACK_RESISTANCE));
         Vec3d v = e.getVelocity();
-        e.setVelocity(v.x + dx / len * strength * res, Math.max(v.y, up * res), v.z + dz / len * strength * res);
-        e.velocityModified = true;
+        setVel(e, new Vec3d(v.x + dx / len * strength * res, Math.max(v.y, up * res), v.z + dz / len * strength * res));
+    }
+
+    /** Sets velocity and marks it for sync to clients (addVelocity flags the entity as velocity-dirty). */
+    static void setVel(Entity e, Vec3d v) {
+        e.setVelocity(Vec3d.ZERO);
+        e.addVelocity(v.x, v.y, v.z);
     }
 
     // ------------------------------------------------------------------ tasks
@@ -201,7 +206,11 @@ final class Fx {
         private void run(String cmd) {
             MinecraftServer s = w.getServer();
             ServerCommandSource src = s.getCommandSource().withWorld(w).withSilent();
-            s.getCommandManager().executeWithPrefix(src, cmd);
+            try {
+                s.getCommandManager().getDispatcher().execute(cmd, src);
+            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException ex) {
+                PixyMutantPlayer.LOGGER.warn("Pillar command failed: {}", ex.getMessage());
+            }
         }
 
         private void spawn() {
